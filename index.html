@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List Dark Mode</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center text-white">
+
+  <div class="bg-gray-800 p-6 rounded-2xl shadow-2xl w-[360px] border border-gray-700">
+    <h2 class="text-2xl font-bold text-center mb-4 tracking-wide">⚡ DAILY TASK</h2>
+
+    <div class="flex gap-2">
+      <input id="taskInput" type="text" placeholder="Masukkan target hari ini..."
+        class="flex-1 px-3 py-2 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white">
+      <button onclick="addTask()"
+        class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-bold transition">
+        ADD
+      </button>
+    </div>
+
+    <ul id="taskList" class="mt-5 space-y-3"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const taskText = input.value.trim();
+
+      if (taskText === '') {
+        alert('Tugas tidak boleh kosong!');
+        return;
+      }
+
+      const li = document.createElement('li');
+      li.className = "flex justify-between items-center bg-gray-700 px-4 py-2 rounded-lg border border-gray-600 hover:border-blue-500 transition";
+
+      li.innerHTML = `
+        <span onclick="toggleComplete(this)" class="cursor-pointer flex-1">${taskText}</span>
+        <button onclick="deleteTask(this)" class="ml-2 text-red-400 hover:text-red-500 font-bold">✕</button>
+      `;
+
+      document.getElementById('taskList').appendChild(li);
+      input.value = '';
+    }
+
+    function deleteTask(button) {
+      button.parentElement.classList.add('opacity-0','translate-x-10');
+      setTimeout(() => button.parentElement.remove(), 200);
+    }
+
+    function toggleComplete(span) {
+      span.classList.toggle('line-through');
+      span.classList.toggle('text-gray-400');
+    }
+  </script>
+
+</body>
+</html>
